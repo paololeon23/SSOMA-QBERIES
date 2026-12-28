@@ -1,0 +1,14 @@
+{
+  "appName": "Reporte SSOMA",
+  "shortName": "SSOMA QB",
+  "version": "2.0.0",
+  "timezone": "America/Lima",
+  "historyTtlHours": 336,
+  "appsScriptUrl": "https://script.google.com/macros/s/AKfycbxVZ5-1nzPid3wuDvQsTIxdY_Z4OEBH2Qf6TzBS0oRgQALJDOrVEVsL0uic4VEuhrmK/exec",
+  "formCode": "QB-GH-FOR-148",
+  "voice": {
+    "enabled": true,
+    "lang": "es-PE",
+    "rate": 1
+  }
+}

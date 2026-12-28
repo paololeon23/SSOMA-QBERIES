@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#122434" />
+  <title>Instalar Reporte SSOMA</title>
+  <link rel="icon" href="./assets/icon-192.png" type="image/png" />
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <main class="login-screen qr-page">
+    <section class="login-card">
+      <img class="login-logo" src="./assets/logo-qberries.png" alt="Q Berries" />
+      <h1>Reporte SSOMA</h1>
+      <p>Escanee este código con la cámara del celular para instalar la aplicación.</p>
+      <img class="qr-img" id="qr-img" alt="Código QR para instalar Reporte SSOMA" hidden />
+      <p class="qr-link" id="qr-link"></p>
+      <a class="btn" id="qr-download" download="qr-instalar-ssoma.png" hidden>Descargar QR</a>
+      <button class="btn ghost qr-print" type="button" onclick="window.print()">Imprimir</button>
+    </section>
+  </main>
+  <script type="module">
+    import { installQrImage, installUrl } from "./js/install.js";
+    const link = document.getElementById("qr-link");
+    link.textContent = installUrl();
+    installQrImage().then((src) => {
+      const img = document.getElementById("qr-img");
+      const dl = document.getElementById("qr-download");
+      img.src = src;
+      dl.href = src;
+      img.hidden = false;
+      dl.hidden = false;
+    }).catch(() => { link.textContent = "No se pudo generar el QR. " + installUrl(); });
+  </script>
+</body>
+</html>
