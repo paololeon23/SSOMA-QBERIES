@@ -35,6 +35,12 @@
           '<section class="lock"><h1>Ábrala como app</h1><p>Instale el reporte SSOMA desde el navegador. No use el archivo directo.</p></section>';
         return;
       }
+      var ua = navigator.userAgent || "";
+      var phone = !/iPad|Tablet/i.test(ua) && /iPhone|iPod|Android|Mobi|Phone/i.test(ua);
+      if (!phone) {
+        app.innerHTML = '<section class="login-screen"><img class="login-logo" src="./assets/logo-qberries.png" alt="Q Berries" style="margin:auto" /></section>';
+        return;
+      }
       var sesion = null;
       try { sesion = JSON.parse(localStorage.getItem("sesion_reportante") || "null"); } catch (e) {}
       app.innerHTML = sesion && sesion.dni && sesion.auth === "server"

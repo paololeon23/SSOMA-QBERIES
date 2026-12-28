@@ -19,7 +19,7 @@ import {
   uuid,
 } from "./config.js";
 import { login, changePassword, checkNewPassword } from "./auth.js";
-import { bindAppHeight, preventBounce } from "./device.js";
+import { bindAppHeight, bindFieldLock, isFieldDevice, preventBounce } from "./device.js";
 import { store } from "./store.js";
 import { onVoiceState, unlockVoice, voiceEnabled } from "./voice.js";
 import { armBackgroundSync, flushNow, saveAndSync, startAutoSync, warmServer } from "./sync.js";
@@ -216,6 +216,25 @@ function show(view) {
   if (session()) { state.view = "form"; return formView(); }
   state.view = "login";
   loginView();
+}
+
+function lockView() {
+  state.view = "lock";
+  render(`<section class="login-screen lock-screen">
+    <div class="login-card">
+      <img class="login-logo" src="./assets/logo-qberries.png" alt="Q Berries" />
+      <h1>Ábrala en el celular</h1>
+      <p>Reporte SSOMA solo se usa desde un celular. Escanee este código para abrirla.</p>
+      <img class="qr-img" id="qr-img" alt="Código QR para abrir la aplicación en el celular" hidden />
+      <p class="qr-link">${esc(installUrl())}</p>
+    </div>
+  </section>`);
+  installQrImage().then((src) => {
+    const img = document.getElementById("qr-img");
+    if (!img) return;
+    img.src = src;
+    img.hidden = false;
+  }).catch(() => {});
 }
 
 function welcomeView() {
@@ -1415,6 +1434,18 @@ async function loadJson(path, fallback) {
 
 async function boot() {
   bindAppHeight();
+  bindFieldLock();
+  if (!isFieldDevice()) {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(() => {});
+    }
+    document.body.addEventListener("click", (e) => {
+      if (e.target.closest("#update-bar, #alert-host")) onClick(e).catch(() => {});
+    });
+    lockView();
+    watchUpdates(showUpdateBar);
+    return;
+  }
   window.addEventListener("ssoma-installable", () => {
     const note = document.getElementById("install-note");
     if (note) note.textContent = "Téngala en su pantalla de inicio y úsela incluso sin internet.";

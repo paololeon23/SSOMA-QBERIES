@@ -1,9 +1,15 @@
+const PHONE_MAX_SIDE = 600;
+
 function isPhone() {
   const ua = navigator.userAgent || "";
-  if (/iPad/i.test(ua)) return false;
+  if (/iPad|Tablet/i.test(ua)) return false;
+  const side = Math.min(window.screen?.width || window.innerWidth, window.screen?.height || window.innerHeight);
+  const view = Math.min(window.innerWidth, window.innerHeight);
+  if (side > PHONE_MAX_SIDE || view > PHONE_MAX_SIDE) return false;
+  if (navigator.userAgentData?.mobile === true) return true;
   if (/iPhone|iPod/i.test(ua)) return true;
-  if (/Android/i.test(ua) && /Mobile/i.test(ua)) return true;
-  return false;
+  if (/Android/i.test(ua)) return /Mobi/i.test(ua);
+  return /Mobi|Phone/i.test(ua) && (navigator.maxTouchPoints || 0) > 0;
 }
 
 export function isFieldDevice() {
@@ -31,9 +37,11 @@ export function bindAppHeight() {
   document.addEventListener("focusout", () => setTimeout(apply, 50));
 }
 
-export function bindFieldLock(onChange) {
-  const check = () => onChange(isPhone());
-  check();
+export function bindFieldLock() {
+  const allowed = isPhone();
+  const check = () => {
+    if (isPhone() !== allowed) location.reload();
+  };
   window.addEventListener("resize", check);
   window.addEventListener("orientationchange", () => setTimeout(check, 250));
 }

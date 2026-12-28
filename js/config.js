@@ -1,5 +1,5 @@
 export const APP_VERSION = "3.1.0";
-export const CACHE_NAME = "ssoma-qb-v36";
+export const CACHE_NAME = "ssoma-qb-v37";
 export const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxVZ5-1nzPid3wuDvQsTIxdY_Z4OEBH2Qf6TzBS0oRgQALJDOrVEVsL0uic4VEuhrmK/exec";
 export const APP_NAME = "Reporte SSOMA";
 export const FORM_CODE = "QB-GH-FOR-148";

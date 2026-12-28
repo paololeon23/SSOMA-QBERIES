@@ -1,4 +1,4 @@
-const CACHE_NAME = "ssoma-qb-v36";
+const CACHE_NAME = "ssoma-qb-v37";
 
 const SHELL = [
   "./",
